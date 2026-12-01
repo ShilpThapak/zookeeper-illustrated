@@ -5,9 +5,6 @@ An interactive visualization of **ZooKeeper coordination through Zab** — in th
 Eight guided chapters: coordination → znodes → Zab overview → fast leader election →
 recovery/sync → atomic broadcast → papers.
 
-A companion playground repo (interactive cluster in the style of
-[raft.github.io](https://raft.github.io/)) lives separately.
-
 ## Protocol sources (content ground truth)
 
 - [ZooKeeper: Wait-free coordination for Internet-scale systems (PDF, via MIT 6.824)](https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf) —
@@ -31,7 +28,7 @@ A companion playground repo (interactive cluster in the style of
 
 ```bash
 python3 -m http.server 8080
-# → http://localhost:8080/zookeeper/
+# → http://localhost:8080/
 ```
 
 No build step. Pure static files (RequireJS + D3 + jQuery, vendored under `scripts/`).
@@ -50,11 +47,9 @@ Or via CLI: `npx vercel --prod` from the repo root.
 ## Layout
 
 ```
-index.html            landing page
+index.html            the visualization (SLoD-style app shell)
 vercel.json           clean URLs on Vercel
-zookeeper/            the visualization (SLoD-style app)
-  index.html          frame shell
-  zookeeper.css       app styles
+app/                  the visualization code
   scripts/
     index.js          player wiring
     init.js           chapter order
@@ -63,5 +58,4 @@ zookeeper/            the visualization (SLoD-style app)
     model/            cluster model (servers, zxids, messages)
     layout/           D3 rendering (servers, logs, message dots)
 scripts/ styles/ fonts/   vendored SLoD playback stack (see credits)
-css/                  landing-page styles
 ```

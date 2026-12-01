@@ -27,7 +27,6 @@ define([], function () {
                         + '<h3 style="visibility:visible"><a href="https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf">ZooKeeper: Wait-free coordination for Internet-scale systems (USENIX ATC 2010)</a></h3>'
                         + '<h3 style="visibility:visible"><a href="https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf">The ZooKeeper paper, via MIT 6.824</a> — data model, guarantees, Zab broadcast, fuzzy snapshots</h3>'
                         + '<h3 style="visibility:visible">Junqueira, Reed &amp; Serafini — <em>Zab: High-performance broadcast for primary-backup systems</em> (DSN 2011) — election, discovery, sync</h3>'
-                        + '<h3 style="visibility:visible"><a href="../playground.html">Try the Zab playground →</a> kill the leader mid-broadcast and see who can win</h3>'
                         + '<br/>' + frame.model().controls.html();
             layout.invalidate();
         })
