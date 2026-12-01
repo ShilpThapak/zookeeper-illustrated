@@ -49,13 +49,16 @@ define(["../model/log_entry"], function (LogEntry) {
             subtitle('<h2>...votes for itself...</h2>');
         })
         .after(model().defaultNetworkLatency * 0.25, function () {
-            subtitle('<h2>...and sends <em>vote requests</em> to the others. Each vote carries <code>(epoch, zxid, id)</code>.</h2>');
+            subtitle('<h2>...and <em>shares its vote</em> with the others. Each vote carries <code>(epoch, zxid, id)</code>.</h2>');
+        })
+        .after(model().defaultNetworkLatency * 0.5, function () {
+            subtitle('<h2>Every server adopts the highest vote it has seen. All logs here are empty (0.0), so every vote matches — the first to speak wins. (Real ties break by server id.)</h2>');
         })
         .at(model(), "stateChange", function(event) {
             return (event.target.state() === "leader");
         })
         .after(1, function () {
-            subtitle('<h2>With votes from a <em>majority</em>, S' + model().leader().id + ' becomes LEADING. A majority guarantees at most one leader per epoch.</h2>');
+            subtitle('<h2>With a <em>majority</em> behind one vote, S' + model().leader().id + ' becomes LEADING. Zab repeats these exchanges in rounds until a quorum agrees — one quorum means at most one leader per epoch.</h2>');
         })
         .after(model().defaultNetworkLatency, function () {
             subtitle('<h2>The leader keeps contact with short <em>heartbeat</em> messages (red). Followers that hear them stay FOLLOWING.</h2>');

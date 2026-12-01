@@ -128,14 +128,14 @@ define(["../model/log_entry"], function (LogEntry) {
         .then(wait).indefinite()
         .then(function () {
             model().clients.create("X");
-            subtitle('<h2>A client sends a write to the leader.</h2>', false);
+            subtitle('<h2>A client sends a write (<code>SET /cfg 7</code>) to the leader.</h2>', false);
         })
         .then(wait).indefinite()
         .then(function () {
-            client("X")._value = "SET /cfg 7";
+            client("X")._value = "SET 7";
             layout.invalidate();
             model().send(client("X"), node("1"), null, function () {
-                broadcast("SET /cfg 7", 6, 2);
+                broadcast("SET 7", 6, 2);
             });
             layout.invalidate();
         })
@@ -151,11 +151,11 @@ define(["../model/log_entry"], function (LogEntry) {
         .after(1, clear)
         .at(model(), "recv", function () {})
         .after(L(), function() {
-            subtitle('<h2>Followers apply 2.6 in order. Now a second write — concurrent clients still land in one global sequence.</h2>', false);
-            client("X")._value = "ADD /cnt 2";
+            subtitle('<h2>Followers apply 2.6 in order. Now a second write (<code>ADD /cnt 2</code>) — concurrent clients still land in one global sequence.</h2>', false);
+            client("X")._value = "ADD 2";
             layout.invalidate();
             model().send(client("X"), node("1"), null, function () {
-                broadcast("ADD /cnt 2", 7, 2);
+                broadcast("ADD 2", 7, 2);
             });
             layout.invalidate();
         })

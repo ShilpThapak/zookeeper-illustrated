@@ -75,6 +75,9 @@ define(["../model/log_entry"], function (LogEntry) {
         .after(100, function () {
             frame.snapshot();
             node("1")._state = "leader";
+            node("1")._currentTerm = 1;
+            node("2")._currentTerm = 1;
+            node("3")._currentTerm = 1;
             node("2")._leaderId = "1";
             node("3")._leaderId = "1";
             layout.invalidate();
@@ -83,16 +86,16 @@ define(["../model/log_entry"], function (LogEntry) {
         .after(100, wait).indefinite()
         .after(100, function () {
             frame.snapshot();
-            subtitle('<h2>A client sends a write to the leader.</h2>', false);
+            subtitle('<h2>A client sends a write (<code>SET /cfg 7</code>) to the leader. On the wire it travels as a short command:</h2>', false);
             model().clients.create("X");
             layout.invalidate();
         })
         .after(100, wait).indefinite()
         .after(100, function () {
-            client("X")._value = "SET /cfg 7";
+            client("X")._value = "SET 7";
             layout.invalidate();
             model().send(client("X"), node("1"), null, function () {
-                node("1")._log.push(new LogEntry(model(), 1, 1, "SET /cfg 7"));
+                node("1")._log.push(new LogEntry(model(), 1, 1, "SET 7"));
                 layout.invalidate();
             });
             layout.invalidate();
@@ -100,11 +103,11 @@ define(["../model/log_entry"], function (LogEntry) {
         .after(L(), function () {
             subtitle('<h2>The leader stamps it <em>zxid 1.1</em> and <em>PROPOSEs</em> it to the followers, in order, over FIFO links.</h2>');
             model().send(node("1"), node("2"), {type: "PROPOSE"}, function () {
-                node("2")._log.push(new LogEntry(model(), 1, 1, "SET /cfg 7"));
+                node("2")._log.push(new LogEntry(model(), 1, 1, "SET 7"));
                 layout.invalidate();
             });
             model().send(node("1"), node("3"), {type: "PROPOSE"}, function () {
-                node("3")._log.push(new LogEntry(model(), 1, 1, "SET /cfg 7"));
+                node("3")._log.push(new LogEntry(model(), 1, 1, "SET 7"));
                 layout.invalidate();
             });
             layout.invalidate();

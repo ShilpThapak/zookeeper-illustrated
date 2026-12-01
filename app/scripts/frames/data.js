@@ -10,7 +10,7 @@ define([], function () {
         + '├── workers/               <span style="color:#999">group membership</span>\n'
         + '│   └── w-0000001 ⚡       <span style="color:#999">ephemeral — dies with its session</span>\n'
         + '└── locks/                \n'
-        + '    └── lock-0000007 🔢    <span style="color:#999">sequential — server appends a counter</span></pre>';
+        + '    └── lock-0000000007 🔢  <span style="color:#999">sequential — server appends a counter</span></pre>';
 
     return function (frame) {
         var player = frame.player(),
@@ -53,7 +53,7 @@ define([], function () {
         .after(100, wait).indefinite()
         .after(100, function () {
             frame.snapshot();
-            subtitle('<h2><em>Sequential</em> nodes (🔢) get a counter appended by the server: <code>lock-0000007</code>. The lowest number wins — a fair queue with no extra coordination.</h2>', false);
+            subtitle('<h2><em>Sequential</em> nodes (🔢) get a counter appended by the server: <code>lock-0000000007</code>. The lowest number wins — a fair queue with no extra coordination.</h2>', false);
         })
         .after(100, wait).indefinite()
 
