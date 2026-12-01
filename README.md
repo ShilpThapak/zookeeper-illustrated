@@ -1,28 +1,23 @@
 # ZooKeeper, illustrated
 
-An interactive visualization of **ZooKeeper coordination through Zab** — in the style of
+Interactive visualization of ZooKeeper coordination through Zab — in the style of
 [The Secret Lives of Data](https://thesecretlivesofdata.com/raft/).
-Eight guided chapters: coordination → znodes → Zab overview → fast leader election →
-recovery/sync → atomic broadcast → papers.
 
-## Protocol sources (content ground truth)
+**Live demo:** https://zookeeper-illustrated.vercel.app/
 
-- [ZooKeeper: Wait-free coordination for Internet-scale systems (PDF, via MIT 6.824)](https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf) —
-  Hunt et al., USENIX ATC 2010. Data model (znodes, ephemeral/sequential, versions),
-  sessions, watches, FIFO client order, linearizable writes, local reads + `sync`,
-  Zab broadcast (proposals, majority-ack commits, zxids, in-order delivery), fuzzy snapshots.
-- Junqueira, Reed & Serafini — *Zab: High-performance broadcast for primary-backup systems*
-  (DSN 2011) — fast leader election on max `(zxid, id)`, discovery, `DIFF` / `TRUNC` / `SNAP` sync.
+## Why
 
-## Inspiration & credits
+I'm working through MIT's Distributed Systems course (6.824) and felt ZooKeeper deserved
+a visualization of its own — Raft has two great ones, Zab had none. So I built one:
+znodes, sessions and watches, fast leader election, recovery, and atomic broadcast,
+one idea per screen.
 
-- Interaction design, layout, and the playback framework (`scripts/`, `styles/`, `fonts/`)
-  are adapted **directly** from
-  [benbjohnson/thesecretlivesofdata](https://github.com/benbjohnson/thesecretlivesofdata)
-  (Copyright © 2013 Ben Johnson, MIT License). All Zab content, frames, and text are original
-  to this repo and grounded in the papers above.
-- Playground-style interaction is inspired by [raft.github.io](https://raft.github.io/)
-  (RaftScope: servers on the left, logs on the right).
+## Sources
+
+- Protocol: [ZooKeeper paper (PDF, via MIT 6.824)](https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf)
+  (Hunt et al., USENIX ATC 2010); election/sync details per Junqueira, Reed & Serafini's Zab (DSN 2011).
+- Presentation: [The Secret Lives of Data](https://github.com/benbjohnson/thesecretlivesofdata)
+  (© 2013 Ben Johnson, MIT License) — framework and interaction design adapted from there.
 
 ## Run locally
 
@@ -31,31 +26,14 @@ python3 -m http.server 8080
 # → http://localhost:8080/
 ```
 
-No build step. Pure static files (RequireJS + D3 + jQuery, vendored under `scripts/`).
-
-## Deploy on Vercel
-
-Static-only, zero config:
-
-1. Push this repo to GitHub.
-2. Vercel → Add New Project → Import the repo. Framework preset: **Other**.
-   Build command: none. Output directory: repo root (default).
-3. `vercel.json` enables clean URLs (`/zookeeper` instead of `/zookeeper/index.html`).
-
-Or via CLI: `npx vercel --prod` from the repo root.
+No build step; static files only.
 
 ## Layout
 
 ```
-index.html            the visualization (SLoD-style app shell)
-vercel.json           clean URLs on Vercel
-app/                  the visualization code
-  scripts/
-    index.js          player wiring
-    init.js           chapter order
-    frames/           title, intro, data (znodes), overview,
-                      election, sync, broadcast, conclusion
-    model/            cluster model (servers, zxids, messages)
-    layout/           D3 rendering (servers, logs, message dots)
-scripts/ styles/ fonts/   vendored SLoD playback stack (see credits)
+index.html          app shell
+app/                chapters (frames), cluster model, D3 rendering
+scripts/ styles/ fonts/
+                    vendored SLoD playback stack (see Sources)
+vercel.json         clean URLs
 ```
