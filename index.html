@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZooKeeper, illustrated — Zab: atomic broadcast for a shared data tree</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><span class="badge">ZK • ILLUSTRATED</span><h1>ZooKeeper, illustrated</h1><p>coordination through Zab — in the style of The Secret Lives of Data</p></header>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>One shared tree.<br>Every server agrees.</h1>
+      <p>ZooKeeper looks like a tiny filesystem. Underneath, <b>Zab</b> keeps every replica in agreement: fast leader election on the highest <code>zxid</code>, recovery via <code>DIFF / TRUNC / SNAP</code>, then total-order broadcast (<code>PROPOSE → ACK → COMMIT</code>).</p>
+      <p>Walk through it the way the Raft visualization teaches consensus — one idea per screen, live servers, real message dots.</p>
+      <div class="cta"><a class="btn go" href="zookeeper/">▶ Start the visualization</a><a class="btn" href="https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf">📄 The ZooKeeper paper (MIT 6.824)</a></div>
+      <p><small class="mut">8 chapters: coordination → znodes → Zab overview → election → sync → broadcast → papers. Use <kbd>←</kbd> <kbd>→</kbd> or the Continue button. No build step — pure static files, deploys anywhere.</small></p>
+    </div>
+    <div class="card">
+      <h2>Run it locally</h2>
+      <pre style="font:12px var(--mono);background:#070b1d;padding:12px;border-radius:10px;border:1px solid var(--line)">python3 -m http.server 8080
+# → http://localhost:8080/zookeeper/</pre>
+      <h2 style="margin-top:14px">Sources</h2>
+      <p style="color:#c6cfee">Protocol &amp; guarantees: <a href="https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf">ZooKeeper paper (Hunt et al., USENIX ATC 2010, via MIT 6.824)</a> + Zab (Junqueira, Reed &amp; Serafini).<br>Visualization framework &amp; interaction design: <a href="https://github.com/benbjohnson/thesecretlivesofdata">The Secret Lives of Data</a> (MIT) — see README. A live playground in the style of <a href="https://raft.github.io/">raft.github.io</a> ships as a companion repo.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
