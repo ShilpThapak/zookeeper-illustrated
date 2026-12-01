@@ -20,7 +20,7 @@ define([], function () {
             layout.invalidate();
         })
         .after(500, function () {
-            frame.model().subtitle = '<p style="visibility:visible"><em>An interactive visualization of the ZooKeeper paper (MIT 6.824). Use the arrow keys or the Continue button.</em></p>';
+            frame.model().subtitle = '<p style="visibility:visible"><em>An interactive visualization of <a href="https://pdos.csail.mit.edu/6.824/papers/zookeeper.pdf" target="_blank">the ZooKeeper paper (MIT 6.824)</a>. Use the arrow keys or the Continue button.</em></p>';
             layout.invalidate();
             frame.model().controls.show();
         })
